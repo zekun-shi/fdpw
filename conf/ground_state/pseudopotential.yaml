@@ -1,0 +1,120 @@
+# @package _global_
+defaults:
+- _self_
+run:
+  seed: 0
+  run_id: null
+  jax_cache_dir: null
+ground_state:
+  system:
+    crystal: si
+    crystal_file: null
+    finite_enabled: false
+  load_flow_from: identity
+  ncpp:
+    enabled: true
+    pp_dir: fdpw/_vendor/data/pp/oncv_pbe
+  invpot_ops: layout
+  invpot_frame_check: error
+  invpot_force_deep: true
+  invpot_layers: 1
+  invpot_delta: 0.05
+  invpot_cap_mode: normalize
+  invpot_ecut: 8.0
+  fdpw:
+    grid_shape_coarse: 24
+    freq_mask_method: ecut_sphere
+    basis_ecut: null
+    cutoff_energy: 40.0
+    grid_mode: auto
+    dealias_method: double
+    truncate_to_coarse: false
+    ecut_mode: max_eig
+    hartree_background: r_uniform
+    poisson_n_iter: 0
+    poisson_project_precond: true
+    poisson_tol: 1.0e-10
+    poisson_maxiter: 2000
+    poisson_rc: null
+    hartree_rc_auto_fit: false
+    hartree_target: null
+    hartree_rc_gamma: 0.35
+    hartree_dc_enable: true
+    ewald_bw_vext: 0.001
+    ewald_bw_nuc: 0.0
+    vext_gbox_factor: 2
+    vext_gshape: sphere
+    vext_gauge: analytic
+    use_nufft: true
+    nufft_eps: 1.0e-10
+    r_grid_fold: lattice
+    kinetic_dealias: true
+    kinetic_dealias_method: null
+    kinetic_col_chunk: 0
+    ncpp_nonlocal_dealias: true
+    ncpp_beta_realspace: false
+    k_batch_size: 0
+    flow_monitor: false
+    init:
+      kind: atomic_erf
+      random_noise_scale: 0.05
+      compute_hartree: true
+      add_c_per_atom: true
+      a: null
+      b: null
+      c: null
+      s_core: 0.9
+      s_far: 0.999
+      eta_core: 0.3
+      eta_far: 0.9
+      baseline_frac: 0.01
+    anc:
+      a: -1
+  dft:
+    k_grid_sizes:
+    - 1
+    - 1
+    - 1
+    k_mesh_mode: ibz
+    k_canonical_images: true
+    ibz_symmetrize_density: true
+    empty_bands: 4
+    occupation: uniform
+    occupation_method: gamma
+    smearing: 0.0
+    spin_restricted: true
+    use_pseudopotential: false
+    ewald_args:
+      ewald_eta: 0.1
+      ewald_cutoff: 20000.0
+    xc: pbe
+    solver:
+      kind: scf_diis
+      hartree_tol: 1.0e-10
+      hartree_maxiter: 2000
+      density_tol: 1.0e-06
+      energy_tol: 1.0e-08
+      final_density_tol: 1.0e-07
+      final_energy_tol: 1.0e-09
+      scf_max_iter: 120
+      require_final_scf_converged: true
+      n_iters: 4000
+      ctol: 1.0e-05
+  flow_adapt:
+    enabled: false
+    n_outer: 2000
+    inner_scf_iters: 60
+    hartree_gradient: envelope
+    checkpoint: true
+  debug:
+    use_pw: false
+hydra:
+  run:
+    dir: outputs/ground_state/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  job:
+    name: ground_state
+  output_subdir: null
+  job_logging:
+    handlers:
+      file:
+        filename: ${hydra.runtime.output_dir}/${hydra.job.name}.log

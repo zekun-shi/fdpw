@@ -1,0 +1,6 @@
+crystal,coefficients_general_vector,coefficients_symmetric_vector,coefficients_symmetric_potential,energy_error_symmetric_vector_meV_per_atom,energy_error_symmetric_potential_meV_per_atom,certified_lower_bound
+Diamond,336,9,6,0.60,0.51,0.0495
+c-BN,336,19,12,0.75,0.34,0.0495
+3C-SiC,504,29,18,19.6,18.9,0.0495
+MgO,504,16,11,7.18,7.22,0.0495
+Silicon,1014,27,16,73.6,68.9,0.0401

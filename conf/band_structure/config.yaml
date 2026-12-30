@@ -1,0 +1,51 @@
+# @package _global_
+defaults:
+  - _self_
+
+run:
+  seed: 0
+  run_id: null
+  jax_cache_dir: null
+
+band_structure:
+  system:
+    crystal: diamond
+
+  fdpw:
+    grid_shape_coarse: 16
+    freq_mask_method: cubic
+    dealias_method: double
+    truncate_to_coarse: false
+
+  band:
+    k_path: LGXL
+    num_kpoints: 64
+    k_list: null
+    k_vertices: null
+    k_vertex_labels: null
+    k_npp: 301
+    k_stride: 1
+    k_extra_indices: []
+    warm_start: true
+    num_bands: null
+    plot: true
+    plot_ylim: null
+    use_analytical_vhar: true
+
+  dft:
+    empty_bands: 4
+    spin_restricted: true
+
+  load_gs_from: artifacts/ground_state/state_fdpw.pkl
+  load_flow_from: artifacts/flow/identity
+
+hydra:
+  run:
+    dir: outputs/band_structure/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  job:
+    name: band_structure
+  output_subdir: null
+  job_logging:
+    handlers:
+      file:
+        filename: ${hydra.runtime.output_dir}/${hydra.job.name}.log

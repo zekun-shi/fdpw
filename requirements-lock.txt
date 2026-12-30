@@ -1,0 +1,21 @@
+# The versions behind the results of the paper (Python 3.12). jax-finufft was built from source at commit a272a03f9 of
+# https://github.com/flatironinstitute/jax-finufft with CUDA (see README.md).
+absl-py==2.1.0
+ase==3.26.0
+cloudpickle==3.1.1
+einops==0.8.1
+flax==0.11.2
+hydra-core==1.3.2
+jax==0.8.1
+jaxlib==0.8.1
+jaxopt==0.8.5
+jaxtyping==0.3.2
+matplotlib==3.10.7
+numpy==2.3.3
+omegaconf==2.3.0
+optax==0.2.6
+pytest==8.4.2
+pyyaml==6.0.2
+scipy==1.16.1
+spglib==2.7.0
+tqdm==4.67.1
